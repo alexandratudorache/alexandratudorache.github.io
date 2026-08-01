@@ -936,6 +936,7 @@ ol {
 -----------------------*/
 .callto {
   padding-top: 130px;
+  padding-bottom: 130px;
 }
 .callto.sp__callto {
   padding-top: 0;
@@ -2356,4 +2357,54 @@ a.play-btn.video-popup:hover {
 }
 .video-thumbnail:has(a:hover) {
 	border: solid white 1px;
+}
+
+
+/* ---- Scroll Icon ---- */
+.icon-scroll {
+	--w: 40px;
+	--h: 70px;
+	position: fixed;
+	z-index: 99999;
+	left: calc(50vw - var(--w) / 2);
+	bottom: 5vh;
+}
+.icon-scroll:before {
+    position: absolute;
+}
+@media (orientation: landscape) {
+	.icon-scroll,
+	.icon-scroll:before {
+		display: none;
+	}
+}
+
+.icon-scroll {
+  width: var(--w);
+  height: var(--h);
+  box-shadow: inset 0 0 0 1px #fff;
+  border-radius: 25px;
+}
+
+.icon-scroll:before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #fff;
+	left: 16px;
+    bottom: 8px;
+    border-radius: 4px;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-name: scroll;
+}
+
+@keyframes scroll {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
 }
