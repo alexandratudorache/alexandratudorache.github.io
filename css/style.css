@@ -94,6 +94,9 @@ p {
   margin: 0 0 15px 0;
 }
 
+.dragon-image-background {
+	background-image: linear-gradient(rgb(0 0 0), rgb(111 47 121 / 50%)), url('dragon-wp.jpg');
+}
 img {
   /* max-width: 75%; */
 }
@@ -493,7 +496,7 @@ ol {
   position: absolute;
   left: 0;
   top: 0px;
-  height: var(--standard-font-size);
+  height: 100%;
   width: 3px;
   background: rgba(225, 225, 225, 0.2);
   content: "";
@@ -935,6 +938,7 @@ ol {
   Call To Active
 -----------------------*/
 .callto {
+  /* background: linear-gradient(135deg, #100028 0%, #2a0845 50%, #4b134f 100%); */
   padding-top: 130px;
   padding-bottom: 130px;
 }
@@ -969,6 +973,38 @@ ol {
   padding: 14px 32px 12px;
 }
 
+/* 2x2 Mini Game Grid inside Call To Action */
+.cta__games__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.cta__games__grid .work__item {
+    width: 100% !important;
+    height: 150px !important;
+    margin: 0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Adjust hover text slightly so it fits neatly in smaller cards */
+.cta__games__grid .work__item__hover {
+    padding: 15px;
+}
+
+.cta__games__grid .work__item__hover h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+/* Stack cleanly on mobile/tablet screens */
+@media (max-width: 991px) {
+    .cta__games__grid {
+        margin-top: 35px;
+    }
+}
 /*---------------------
   Footer
 -----------------------*/
@@ -1827,9 +1863,8 @@ a.play-btn.video-popup:hover {
 }
 
 .contact__widget__item {
-  margin-bottom: 30px;
+  margin-top: 30px;
 }
-
 .contact__widget__item__icon {
   height: 70px;
   width: 70px;
